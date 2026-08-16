@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    object      changeDictionaryDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dictionaryReplacement
+{
+    boundary
+    {
+        // Define the target patch name and the exact variables to override
+        frontAndBack
+        {
+            type            empty;
+        }
+        wing0
+        {
+            type            wall;
+        }
+        wing1
+        {
+            type            wall;
+        }
+        wing2
+        {
+            type            wall;
+        }
+        ground
+        {
+            type            wall; 
+        }
+    }
+}
+// ************************************************************************* //

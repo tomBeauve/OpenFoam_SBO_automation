@@ -1,0 +1,8 @@
+Uinlet          15;
+intensity       0.05;
+viscRatio       10;
+nu              1.5e-5;
+
+kInlet          #calc "1.5 * pow($Uinlet * $intensity, 2)";
+nutInlet        #calc "$viscRatio * $nu";
+omegaInlet      #calc "$kInlet / $nutInlet";

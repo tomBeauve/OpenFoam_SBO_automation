@@ -1,0 +1,53 @@
+#!/bin/bash
+#set -e # Strict error handling: Abort the script immediately if any command fails
+
+source /opt/openfoam12/etc/bashrc
+. "$WM_PROJECT_DIR/bin/tools/RunFunctions"
+mkdir -p geometry
+
+cp ../Geometry_Engine/templates/domain.geo          geometry/domain.geo
+cp ../Geometry_Engine/templates/mainAirfoil.geo     geometry/mainAirfoil.geo
+cp ../Geometry_Engine/templates/flap1.geo           geometry/flap1.geo
+cp ../Geometry_Engine/templates/flap2.geo           geometry/flap2.geo
+
+. cleanCase
+/home/tombeauve/gmsh/gmsh-4.14.1-Linux64/bin/gmsh ./geometry/domain.geo -3 -format msh2 -o domain.msh -v 5 -nt 6 > log.meshing
+#gmsh ./geometry/domain.geo -3 -format msh2 -o domain.msh -v 5 > log.meshing
+gmshToFoam domain.msh > log.gmshtofoam
+
+foamDictionary constant/polyMesh/boundary -entry "entry0/frontAndBack/type" -set empty
+foamDictionary constant/polyMesh/boundary -entry "entry0/ground/type" -set wall
+foamDictionary constant/polyMesh/boundary -entry "entry0/wing0/type" -set wall
+foamDictionary constant/polyMesh/boundary -entry "entry0/wing1/type" -set wall
+foamDictionary constant/polyMesh/boundary -entry "entry0/wing2/type" -set wall
+
+
+# 3. Verify mesh quality globally before domain decomposition
+runApplication checkMesh
+
+# 4. Parallel decomposition and renumbering
+runApplication decomposePar 
+runParallel renumberMesh -overwrite
+
+# 5. Main solver execution
+
+runParallel foamRun
+
+#6. Post-processing and reconstruction
+runParallel foamPostProcess -solver incompressibleFluid -noZero
+runApplication reconstructPar
+
+rm -rf processor*
+
+# Print the extracted force coefficients to terminal (optional check)
+# awk '/forceCoeffsIncompressible write:/ {flag=1; next} flag {print}' log.foamPostProcess
+
+# 2. ARCHIVE LOGS UPSTREAM before cleanCase destroys them
+# We copy them up one level to the root directory, or into a specific output folder
+cp log.foamPostProcess ../archive/log.foamPostProcess
+
+# 3. Clean up local generated geometry files
+rm -rf geometry
+
+# 4. Reset case
+#. cleanCase

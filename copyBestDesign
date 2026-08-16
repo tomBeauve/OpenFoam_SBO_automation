@@ -1,0 +1,10 @@
+#!/bin/bash
+# Strict error handling
+set -e 
+
+# Ensure the target directory exists and is clean
+rm -rf lastBestDesign
+mkdir -p lastBestDesign
+
+# Recursively copy all OpenFOAM subdirectories and files
+cp -r Evaluation_Dir/* lastBestDesign/
