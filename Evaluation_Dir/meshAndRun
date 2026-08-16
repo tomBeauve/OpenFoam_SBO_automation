@@ -11,8 +11,8 @@ cp ../Geometry_Engine/templates/flap1.geo           geometry/flap1.geo
 cp ../Geometry_Engine/templates/flap2.geo           geometry/flap2.geo
 
 . cleanCase
-/home/tombeauve/gmsh/gmsh-4.14.1-Linux64/bin/gmsh ./geometry/domain.geo -3 -format msh2 -o domain.msh -v 5 -nt 6 > log.meshing
-#gmsh ./geometry/domain.geo -3 -format msh2 -o domain.msh -v 5 > log.meshing
+#/home/user/gmsh/gmsh-4.14.1-Linux64/bin/gmsh ./geometry/domain.geo -3 -format msh2 -o domain.msh -v 5 -nt 6 > log.meshing
+gmsh ./geometry/domain.geo -3 -format msh2 -o domain.msh -v 5 > log.meshing
 gmshToFoam domain.msh > log.gmshtofoam
 
 foamDictionary constant/polyMesh/boundary -entry "entry0/frontAndBack/type" -set empty
