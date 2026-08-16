@@ -40,6 +40,6 @@ Evaluation_Dir/               # CFD OpenFoam case for current evaluation, follow
 
 ## Execution Requirements
 Ensure Python 3.x, `scipy`, `numpy`, `pandas`, and `matplotlib` are installed. The physical CFD evaluations require OpenFOAM (I used v12) and Gmsh configured natively or via WSL.
-
+Edit `meshAndRun.sh` according to your OpenFoam / gmsh installation and aliases & specific optimisation case requirements.
 ```bash
 python master_optimizer.py
