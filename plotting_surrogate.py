@@ -152,11 +152,11 @@ if __name__ == "__main__":
     # Example execution: Plotting Cl as a function of AOA_MAIN and AOA_F1, holding AOA_F2 fixed at 5.0
     startTime = time.time()
     plot_surrogate_slice(
-        csv_path="AOA_results.csv",
-        x_param="AOA_F1",
-        y_param="AOA_F2",
+        csv_path="results.csv",
+        x_param="param1",
+        y_param="param2",
         target_output="Cl",
-        fixed_params={"AOA_MAIN": -2.0},
+        fixed_params={"param0": 0.0},
         grid_resolution=80
     )
     endTime = time.time()
