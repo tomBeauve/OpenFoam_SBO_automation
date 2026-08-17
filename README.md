@@ -15,7 +15,7 @@ copyBestDesign.sh         # Bash utility for OpenFOAM state archiving
 optimizer/
 ├── kriging.py                # Gaussian Process mathematical formulation
 ├── EI.py                     # Acquisition function and spatial proximity filter
-└── LHS                       # DoF generation via Latin Hypercube Sampling
+└── LHS.py                    # DoF generation via Latin Hypercube Sampling
 Geometry_Engine/
 ├── generator.py              # Geometry change calling other python scripts spcecific to my case
 └── templates/
