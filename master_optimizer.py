@@ -6,8 +6,8 @@ import pandas as pd
 from pathlib import Path
 # optimizer import
 from optimizer.LHS import generate_optimal_LHS
-from optimizer.kriging import fit_kriging, optimal_point_kriging
-from optimizer.EI import select_next_point_EI
+from optimizer.kriging import fit_kriging_BFGS, optimal_point_kriging
+from optimizer.EI import select_next_point_EI_BFGS
 from live_plot import update_live_dashboard
 
 
@@ -245,7 +245,7 @@ def main():
     # 2. Fit surrogate model
     # ==========================================
     print("\n--- Starting Kriging Optimization Phase ---")
-    surrogate_model = fit_kriging(samples_array, results_history)
+    surrogate_model = fit_kriging_BFGS(samples_array, results_history)
 
     remaining_sims = N_SIM_TOTAL - len(params_history)
 
@@ -254,7 +254,7 @@ def main():
         print(f"\nOptimization Step {i+1}/{remaining_sims}")
 
         # Select next evaluation point using Expected Improvement
-        sample_new_array, _ = select_next_point_EI(
+        sample_new_array, _ = select_next_point_EI_BFGS(
             surrogate_model, samples_array, results_history, BOUNDS)
         # converted into dict for compatibility
         sample_new_dict = {PARAM_KEYS[j]: round(
@@ -287,7 +287,7 @@ def main():
             )
 
         # Retrain surrogate model with new data point
-        surrogate_model = fit_kriging(samples_array, results_history)
+        surrogate_model = fit_kriging_BFGS(samples_array, results_history)
 
         update_live_dashboard(
             params_history=params_history,
